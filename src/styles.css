@@ -724,111 +724,45 @@ h1 {
   padding: 0;
 }
 
-.landing-show {
-  flex: 1 1 auto;
-  min-height: 0;
-  padding: 20px var(--chrome-gutter) 0;
-}
-
-.landing-player {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-
-.landing-stage {
-  overflow: hidden;
-  width: min(100%, 960px);
-  margin-inline: auto;
-  border-radius: 28px;
+.landing-feature {
+  flex: none;
+  margin-top: 56px;
   background: #000;
   line-height: 0;
 }
 
-.landing-stage video {
+.landing-feature video {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 5 / 3;
+  aspect-ratio: 16 / 9;
+  max-height: 62vh;
   object-fit: cover;
   cursor: pointer;
 }
 
-.landing-controls {
-  display: flex;
-  align-items: center;
+.landing-grid {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr 1fr;
   gap: 14px;
-  width: min(560px, 100%);
-  margin: 22px auto 0;
+  padding: 0 14px 80px;
 }
 
-.landing-control-btn {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--text);
+.landing-grid-card {
+  overflow: hidden;
+  border-radius: 22px;
+  background: #000;
+  line-height: 0;
+}
+
+.landing-grid-card video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   cursor: pointer;
-}
-
-.landing-control-btn svg {
-  width: 18px;
-  height: 18px;
-}
-
-.landing-control-btn:hover {
-  color: #fff;
-}
-
-.landing-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 2px;
-  margin: 0;
-  border-radius: 999px;
-  background: linear-gradient(to right, #fff var(--pct, 0%), #3a3a36 var(--pct, 0%));
-  cursor: pointer;
-}
-
-.landing-seek {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.landing-volume {
-  flex: none;
-  width: 88px;
-}
-
-.landing-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 12px;
-  height: 12px;
-  border: 0;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 1px #000;
-  cursor: pointer;
-}
-
-.landing-slider::-moz-range-thumb {
-  width: 12px;
-  height: 12px;
-  border: 0;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 1px #000;
-  cursor: pointer;
-}
-
-.landing-slider:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 4px;
 }
 
 .rights-note {
@@ -856,7 +790,7 @@ h1 {
 
 .landing-copy {
   flex: none;
-  padding: 40px var(--chrome-gutter) 56px var(--content-left);
+  padding: 88px var(--chrome-gutter) 88px var(--content-left);
   background: var(--bg);
   animation: landing-copy-in 1s ease 0.15s both;
 }

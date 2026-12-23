@@ -4,81 +4,17 @@ import { hasCalibration } from './calibrate.js'
 import { beginIntroFlow } from './stepIntro.js'
 import { useVisualSession } from './visualSession.jsx'
 
-function PlayIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
-    </svg>
-  )
-}
-
-function PauseIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" />
-    </svg>
-  )
-}
-
-function VolumeIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M4 9.5h3.2L11 6.2v11.6L7.2 14.5H4zM14.2 8.4a4.2 4.2 0 0 1 0 7.2M16.8 6.2a7.2 7.2 0 0 1 0 11.6"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
-
-function MuteIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M4 9.5h3.2L11 6.2v11.6L7.2 14.5H4zM16 9l5 6M21 9l-5 6"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
-
-function LandingPlayer() {
+function AutoClip({ src, width, height, label }) {
   const videoRef = useRef(null)
-  const dragging = useRef(false)
-  const [playing, setPlaying] = useState(false)
-  const [progress, setProgress] = useState(0)
-  const [volume, setVolume] = useState(0.8)
-  const [muted, setMuted] = useState(false)
 
   useEffect(() => {
     const video = videoRef.current
     if (!video) return undefined
-    video.muted = muted
-    video.volume = volume
-    return undefined
-  }, [muted, volume])
-
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return undefined
+    video.muted = true
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
     function tryPlay() {
-      const play = video.play()
-      if (!play) return
-      play.catch(() => {
-        video.muted = true
-        setMuted(true)
-        video.play().catch(() => {})
-      })
+      video.play().catch(() => {})
     }
 
     if (video.readyState >= 2) tryPlay()
@@ -93,94 +29,20 @@ function LandingPlayer() {
     else video.pause()
   }
 
-  function seek(next) {
-    const video = videoRef.current
-    if (!video || !video.duration) return
-    video.currentTime = next * video.duration
-    setProgress(next)
-  }
-
   return (
-    <div className="landing-player">
-      <div className="landing-stage">
-        <video
-          ref={videoRef}
-          src="/Halftone-ad.mp4?v=3"
-          width={1440}
-          height={864}
-          playsInline
-          loop
-          autoPlay
-          preload="auto"
-          onClick={togglePlay}
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          onTimeUpdate={() => {
-            const video = videoRef.current
-            if (!video || dragging.current || !video.duration) return
-            setProgress(video.currentTime / video.duration)
-          }}
-        />
-      </div>
-      <div className="landing-controls">
-        <button
-          type="button"
-          className="landing-control-btn"
-          aria-label={playing ? 'Pause' : 'Play'}
-          onClick={togglePlay}
-        >
-          {playing ? <PauseIcon /> : <PlayIcon />}
-        </button>
-        <input
-          className="landing-slider landing-seek"
-          type="range"
-          min="0"
-          max="1"
-          step="0.001"
-          value={progress}
-          aria-label="Video position"
-          style={{ '--pct': `${progress * 100}%` }}
-          onPointerDown={(event) => {
-            dragging.current = true
-            event.currentTarget.setPointerCapture(event.pointerId)
-          }}
-          onPointerUp={() => {
-            dragging.current = false
-          }}
-          onChange={(event) => seek(Number(event.target.value))}
-        />
-        <button
-          type="button"
-          className="landing-control-btn"
-          aria-label={muted || volume === 0 ? 'Unmute' : 'Mute'}
-          onClick={() => {
-            if (muted || volume === 0) {
-              setMuted(false)
-              if (volume === 0) setVolume(0.8)
-            } else {
-              setMuted(true)
-            }
-          }}
-        >
-          {muted || volume === 0 ? <MuteIcon /> : <VolumeIcon />}
-        </button>
-        <input
-          className="landing-slider landing-volume"
-          type="range"
-          min="0"
-          max="1"
-          step="0.01"
-          value={muted ? 0 : volume}
-          aria-label="Volume"
-          style={{ '--pct': `${(muted ? 0 : volume) * 100}%` }}
-          onChange={(event) => {
-            const next = Number(event.target.value)
-            setVolume(next)
-            setMuted(next === 0)
-          }}
-        />
-      </div>
-    </div>
+    <video
+      ref={videoRef}
+      src={src}
+      width={width}
+      height={height}
+      muted
+      playsInline
+      loop
+      autoPlay
+      preload="auto"
+      aria-label={label}
+      onClick={togglePlay}
+    />
   )
 }
 
@@ -322,8 +184,8 @@ export function Landing() {
   const { beginNewVisual } = useVisualSession()
   return (
     <main className="screen-landing">
-      <section className="landing-show">
-        <LandingPlayer />
+      <section className="landing-feature">
+        <AutoClip src="/Halftone-ad.mp4?v=3" width={1440} height={864} label="Halftone promotion" />
       </section>
       <section className="landing-copy">
         <LiquidStart
@@ -338,6 +200,11 @@ export function Landing() {
           Canvas loops, and cover art, with colors and styles you choose.
         </p>
         <p className="rights-note">{RIGHTS_NOTE}</p>
+      </section>
+      <section className="landing-grid" aria-label="More from Halftone">
+        <div className="landing-grid-card">
+          <AutoClip src="/Halftone-p2.mp4?v=1" width={1920} height={1080} label="Halftone visual" />
+        </div>
       </section>
     </main>
   )
