@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { hasCalibration } from './calibrate.js'
 import { beginIntroFlow } from './stepIntro.js'
 import { useVisualSession } from './visualSession.jsx'
+import { Wordmark } from './Wordmark.jsx'
 
-function AutoClip({ src, width, height, label }) {
+function AutoClip({ src, width, height }) {
   const videoRef = useRef(null)
 
   useEffect(() => {
     const video = videoRef.current
     if (!video) return undefined
     video.muted = true
+    video.defaultMuted = true
+    video.playsInline = true
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
     function tryPlay() {
@@ -21,13 +24,6 @@ function AutoClip({ src, width, height, label }) {
     else video.addEventListener('canplay', tryPlay, { once: true })
     return () => video.removeEventListener('canplay', tryPlay)
   }, [])
-
-  function togglePlay() {
-    const video = videoRef.current
-    if (!video) return
-    if (video.paused) video.play().catch(() => {})
-    else video.pause()
-  }
 
   return (
     <video
@@ -40,8 +36,8 @@ function AutoClip({ src, width, height, label }) {
       loop
       autoPlay
       preload="auto"
-      aria-label={label}
-      onClick={togglePlay}
+      disablePictureInPicture
+      aria-hidden="true"
     />
   )
 }
@@ -70,141 +66,40 @@ function Screen({ title, lede, action, to, back, backTo }) {
 export const RIGHTS_NOTE =
   "Only upload music and images you own or have permission to use. You're responsible for what you create and share."
 
-const LIQUID_MS = 620
-const LIQUID_DROPS = [
-  { dx: -40, dy: -16, size: 18 },
-  { dx: 38, dy: -22, size: 16 },
-  { dx: -24, dy: 20, size: 14 },
-  { dx: 30, dy: 18, size: 15 },
-  { dx: 6, dy: -30, size: 12 },
-]
-
-function LiquidStart({ to, onStart }) {
-  const navigate = useNavigate()
-  const wrapRef = useRef(null)
-  const blobRef = useRef(null)
-  const target = useRef({ x: 0.5, y: 0.5 })
-  const pos = useRef({ x: 0.5, y: 0.5 })
-  const hover = useRef(false)
-  const [splashing, setSplashing] = useState(false)
-
-  useEffect(() => {
-    let raf = 0
-    function tick() {
-      pos.current.x += (target.current.x - pos.current.x) * 0.2
-      pos.current.y += (target.current.y - pos.current.y) * 0.2
-      const blob = blobRef.current
-      if (blob) {
-        const x = (pos.current.x - 0.5) * 52
-        const y = (pos.current.y - 0.5) * 22
-        const scale = hover.current || splashing ? 1.18 : 0.82
-        blob.style.transform = `translate(${x}px, ${y}px) scale(${scale})`
-      }
-      raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [splashing])
-
-  function pointFrom(event) {
-    const rect = wrapRef.current?.getBoundingClientRect()
-    if (!rect) return
-    target.current = {
-      x: Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width)),
-      y: Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height)),
-    }
-  }
-
-  function go() {
-    if (splashing) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    onStart?.()
-    if (reduce) {
-      navigate(to)
-      return
-    }
-    setSplashing(true)
-    window.setTimeout(() => navigate(to), LIQUID_MS)
-  }
-
-  return (
-    <button
-      ref={wrapRef}
-      type="button"
-      className={splashing ? 'liquid-start is-splash' : 'liquid-start'}
-      onPointerEnter={(event) => {
-        hover.current = true
-        pointFrom(event)
-      }}
-      onPointerMove={pointFrom}
-      onPointerLeave={() => {
-        hover.current = false
-        target.current = { x: 0.5, y: 0.5 }
-      }}
-      onClick={go}
-    >
-      <svg className="liquid-start-defs" width="0" height="0" aria-hidden="true">
-        <defs>
-          <filter id="liquid-start-goo">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
-            <feColorMatrix
-              in="blur"
-              mode="matrix"
-              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"
-              result="goo"
-            />
-          </filter>
-        </defs>
-      </svg>
-      <span className="liquid-start-layer" aria-hidden="true">
-        <span className="liquid-start-fill" />
-        <span className="liquid-start-blob" ref={blobRef} />
-        {splashing
-          ? LIQUID_DROPS.map((drop, index) => (
-              <span
-                key={index}
-                className="liquid-start-drop"
-                style={{
-                  width: drop.size,
-                  height: drop.size,
-                  '--dx': `${drop.dx}px`,
-                  '--dy': `${drop.dy}px`,
-                  animationDelay: `${index * 18}ms`,
-                }}
-              />
-            ))
-          : null}
-      </span>
-      <span className="liquid-start-label">Start now</span>
-    </button>
-  )
-}
-
 export function Landing() {
   const { beginNewVisual } = useVisualSession()
+  const next = hasCalibration() ? '/upload' : '/calibrate'
+
   return (
     <main className="screen-landing">
-      <section className="landing-feature">
-        <AutoClip src="/Halftone-ad.mp4?v=3" width={1440} height={864} label="Halftone promotion" />
+      <section className="landing-stage" aria-hidden="true">
+        <div className="landing-split">
+          <AutoClip src="/Halftone-ad.mp4?v=4" width={1440} height={864} />
+          <AutoClip src="/Halftone-p2.mp4?v=2" width={1920} height={1080} />
+        </div>
+        <div className="landing-mark">
+          <span className="landing-mark-logo">
+            <Wordmark />
+          </span>
+        </div>
       </section>
       <section className="landing-copy">
-        <LiquidStart
-          to={hasCalibration() ? '/upload' : '/calibrate'}
-          onStart={() => {
-            beginNewVisual()
-            beginIntroFlow(!hasCalibration())
-          }}
-        />
         <p className="landing-note">
           Halftone is a free tool for independent musicians. We help turn your songs into animated visualizers, Spotify
           Canvas loops, and cover art, with colors and styles you choose.
+          <br />
+          <Link
+            className="landing-start"
+            to={next}
+            onClick={() => {
+              beginNewVisual()
+              beginIntroFlow(!hasCalibration())
+            }}
+          >
+            start here
+          </Link>
         </p>
         <p className="rights-note">{RIGHTS_NOTE}</p>
-      </section>
-      <section className="landing-grid" aria-label="More from Halftone">
-        <div className="landing-grid-card">
-          <AutoClip src="/Halftone-p2.mp4?v=1" width={1920} height={1080} label="Halftone visual" />
-        </div>
       </section>
     </main>
   )

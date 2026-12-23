@@ -724,45 +724,65 @@ h1 {
   padding: 0;
 }
 
-.landing-feature {
+.landing-stage {
+  position: relative;
   flex: none;
-  margin-top: 56px;
-  background: #000;
-  line-height: 0;
-}
-
-.landing-feature video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  max-height: 62vh;
-  object-fit: cover;
-  cursor: pointer;
-}
-
-.landing-grid {
-  display: grid;
-  flex: none;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  padding: 0 14px 80px;
-}
-
-.landing-grid-card {
   overflow: hidden;
-  border-radius: 22px;
+  width: 100%;
+  max-height: 58vh;
+  aspect-ratio: 2 / 1;
   background: #000;
   line-height: 0;
 }
 
-.landing-grid-card video {
+.landing-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+.landing-split video {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
+  height: 100%;
   object-fit: cover;
-  cursor: pointer;
+  pointer-events: none;
+}
+
+.landing-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70%;
+  height: 88px;
+  overflow: hidden;
+  background: #000;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.landing-mark-logo {
+  display: block;
+  overflow: hidden;
+  width: calc(560px * 1690 / 2172);
+  height: calc(560px * 153 / 2172);
+  line-height: 0;
+}
+
+.landing-mark-logo img {
+  display: block;
+  width: 560px;
+  height: auto;
+  margin-top: calc(560px * -284 / 2172);
+  margin-left: calc(560px * -239 / 2172);
+  mix-blend-mode: lighten;
 }
 
 .rights-note {
@@ -782,15 +802,15 @@ h1 {
 
 .screen-landing .rights-note {
   width: auto;
+  max-width: 920px;
   margin: 28px 0 0;
   text-align: left;
   white-space: normal;
-  max-width: calc(50vw - 96px);
 }
 
 .landing-copy {
   flex: none;
-  padding: 88px var(--chrome-gutter) 88px var(--content-left);
+  padding: 56px var(--chrome-gutter) 80px var(--content-left);
   background: var(--bg);
   animation: landing-copy-in 1s ease 0.15s both;
 }
@@ -806,134 +826,47 @@ h1 {
 }
 
 .landing-note {
-  max-width: calc(50vw - 96px);
+  max-width: 920px;
   margin: 0;
-  color: var(--text);
+  color: #fff;
   font-family: "SF Pro Display", "SF Pro Text", "SF Pro", -apple-system, sans-serif;
-  font-size: 24px;
+  font-size: 36px;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  line-height: 1.22;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
   text-align: left;
 }
 
-.liquid-start {
-  --liquid-pad: 22px;
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 118px;
-  min-height: 44px;
-  margin: 0 0 28px;
-  padding: 0 22px;
-  overflow: visible;
+.landing-start {
+  display: inline;
+  margin: 0;
+  padding: 0;
   border: 0;
   background: transparent;
-  color: #111;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
   cursor: pointer;
 }
 
-.liquid-start:hover,
-.liquid-start:focus-visible {
+.landing-start:hover {
   background: transparent;
-  color: #111;
+  color: #fff;
 }
 
-.liquid-start-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-}
-
-.liquid-start-layer {
-  position: absolute;
-  inset: calc(var(--liquid-pad) * -1);
-  pointer-events: none;
-  filter: url("#liquid-start-goo");
-}
-
-.liquid-start-fill {
-  position: absolute;
-  inset: var(--liquid-pad);
-  background: #fff;
-  border-radius: 999px;
-  transform-origin: center;
-}
-
-.liquid-start-blob {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 46px;
-  height: 46px;
-  margin: -23px 0 0 -23px;
-  background: #fff;
-  border-radius: 50%;
-  will-change: transform;
-}
-
-.liquid-start-drop {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  background: #fff;
-  border-radius: 50%;
-  animation: liquid-drop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.liquid-start-label {
-  position: relative;
-  z-index: 1;
-}
-
-.liquid-start.is-splash .liquid-start-fill {
-  animation: liquid-wobble 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes liquid-drop {
-  0% {
-    transform: translate(-50%, -50%) scale(0.3);
-  }
-
-  42% {
-    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1);
-  }
-
-  100% {
-    transform: translate(-50%, -50%) scale(0.35);
-  }
-}
-
-@keyframes liquid-wobble {
-  0% {
-    transform: scale(1, 1);
-  }
-
-  28% {
-    transform: scale(1.1, 0.88);
-  }
-
-  58% {
-    transform: scale(0.94, 1.08);
-  }
-
-  100% {
-    transform: scale(1, 1);
-  }
+.landing-start:focus-visible {
+  background: transparent;
+  color: #fff;
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .landing-copy {
-    animation: none;
-  }
-
-  .liquid-start-drop,
-  .liquid-start.is-splash .liquid-start-fill {
     animation: none;
   }
 }
