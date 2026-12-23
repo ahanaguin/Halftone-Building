@@ -74,8 +74,12 @@ export function Landing() {
     <main className="screen-landing">
       <section className="landing-stage" aria-hidden="true">
         <div className="landing-split">
-          <AutoClip src="/Halftone-ad.mp4?v=4" width={1440} height={864} />
-          <AutoClip src="/Halftone-p2.mp4?v=2" width={1920} height={1080} />
+          <div className="landing-split-cell is-ad">
+            <AutoClip src="/Halftone-ad.mp4?v=4" width={1440} height={864} />
+          </div>
+          <div className="landing-split-cell">
+            <AutoClip src="/Halftone-p2.mp4?v=2" width={1920} height={1080} />
+          </div>
         </div>
         <div className="landing-mark">
           <span className="landing-mark-logo">
@@ -86,8 +90,7 @@ export function Landing() {
       <section className="landing-copy">
         <p className="landing-note">
           Halftone is a free tool for independent musicians. We help turn your songs into animated visualizers, Spotify
-          Canvas loops, and cover art, with colors and styles you choose.
-          <br />
+          Canvas loops, and cover art, with colors and styles you choose.{' '}
           <Link
             className="landing-start"
             to={next}

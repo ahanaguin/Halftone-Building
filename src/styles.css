@@ -744,12 +744,23 @@ h1 {
   background: #000;
 }
 
+.landing-split-cell {
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}
+
 .landing-split video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  opacity: 0.8;
   pointer-events: none;
+}
+
+.landing-split-cell.is-ad video {
+  transform: scale(1.12);
 }
 
 .landing-mark {
@@ -769,17 +780,17 @@ h1 {
 .landing-mark-logo {
   display: block;
   overflow: hidden;
-  width: calc(560px * 1690 / 2172);
-  height: calc(560px * 153 / 2172);
+  width: calc(460px * 1690 / 2172);
+  height: calc(460px * 153 / 2172);
   line-height: 0;
 }
 
 .landing-mark-logo img {
   display: block;
-  width: 560px;
+  width: 460px;
   height: auto;
-  margin-top: calc(560px * -284 / 2172);
-  margin-left: calc(560px * -239 / 2172);
+  margin-top: calc(460px * -284 / 2172);
+  margin-left: calc(460px * -239 / 2172);
   mix-blend-mode: lighten;
 }
 
@@ -824,14 +835,14 @@ h1 {
 }
 
 .landing-note {
-  max-width: 920px;
+  max-width: 52ch;
   margin: 0;
-  color: #fff;
-  font-family: "SF Pro Display", "SF Pro Text", "SF Pro", -apple-system, sans-serif;
-  font-size: 36px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  line-height: 1.15;
+  color: var(--text);
+  font-family: "SF Pro Text", "SF Pro", -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
   text-align: left;
 }
 
